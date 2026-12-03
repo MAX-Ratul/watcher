@@ -1,0 +1,29 @@
+name: Watch page
+
+on:
+  schedule:
+    - cron: "3-58/5 * * * *"   # every 5 minutes, off the busy :00/:05 marks
+  workflow_dispatch:           # lets you start a run by hand to test
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the page about once a minute
+        env:
+          WATCH_URL: ${{ secrets.WATCH_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          WATCH_KEYWORD: "Available seats"
+        run: python check.py
