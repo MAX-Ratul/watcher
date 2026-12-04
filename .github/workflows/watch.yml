@@ -25,5 +25,5 @@ jobs:
         env:
           WATCH_URL: ${{ secrets.WATCH_URL }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          WATCH_KEYWORD: "AVAILABLE SEATS"
+          WATCH_KEYWORD: "AVAILABLE "
         run: python check.py
