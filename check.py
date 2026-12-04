@@ -15,7 +15,7 @@ import urllib.request
 from datetime import datetime
 
 URL = os.environ["WATCH_URL"]
-KEYWORD = os.environ.get("WATCH_KEYWORD", "Available seats")
+KEYWORD = os.environ.get("WATCH_KEYWORD", "AVAILABLE SEATS")
 TOPIC = os.environ["NTFY_TOPIC"]
 CHECKS = int(os.environ.get("CHECKS_PER_RUN", "5"))
 GAP_SECONDS = int(os.environ.get("GAP_SECONDS", "60"))
